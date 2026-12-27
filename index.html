@@ -83,8 +83,8 @@
   <div class="hero">
     <div class="hero-copy">
       <p class="eyebrow">마포·합정·홍대 셔츠룸 단체 모임</p>
-      <div style="font-size:2rem;font-weight:800">모임은 여럿이,<br>결정은 한 사람이</div>
-      <p class="lede">일곱 명 약속에 두 명이 늦을 수도 있다면, 장소보다 먼저 적을 게 있습니다. 확정 인원, 끝나는 시각, 총예산, 그리고 각자의 귀갓길. 같은 조건으로 문의할 수 있게 이 페이지에서 한 장으로 정리하세요.</p>
+      <div style="font-size:2rem;font-weight:800">늦게 오는 두 명도<br>함께 앉을 수 있을까요?</div>
+      <p class="lede">다섯 명이 먼저 가고 두 명이 더 올 수 있다면, 다섯 명일 때의 예산과 일곱 명일 때의 자리를 함께 물어보세요. <a href="#prepare">인원과 시간을 적어 통화 메모 만들기</a></p>
     </div>
     <figure>
       <div class="hero-frame">
@@ -116,8 +116,8 @@
     <div class="grid">
       <label>확정 인원<input id="people" type="number" min="1" max="100" inputmode="numeric" placeholder="예: 5"></label>
       <label>답을 기다리는 인원<input id="waiting" type="number" min="0" max="100" inputmode="numeric" placeholder="예: 2"></label>
-      <label>총예산 상한(원)<input id="budget" type="number" min="0" max="1000000000" step="10000" inputmode="numeric" placeholder="받은 견적이 아니라 우리 모임의 상한"></label>
-      <label>방문 희망 시간대<select id="time"><option value="">선택 안 함</option><option>저녁</option><option>늦은 밤</option><option>자정 이후</option></select></label>
+      <label>총예산 상한(원)<input id="budget" type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="받은 견적이 아니라 우리 모임의 상한"></label>
+      <label>마지막 합류 예정<input id="joinAt" type="time"></label><label>가장 먼저 나가야 하는 시각<input id="leaveAt" type="time"></label><label>방문 희망 시간대<select id="time"><option value="">선택 안 함</option><option>저녁</option><option>늦은 밤</option><option>자정 이후</option></select></label>
       <label>우선 확인할 조건<select id="priority"><option value="">선택 안 함</option><option>전체 비용</option><option>이동 동선</option><option>공간 구성</option><option>종료 시간</option></select></label>
       <label>이동 방식<select id="travel"><option value="">선택 안 함</option><option>대중교통</option><option>차량</option><option>도보</option></select></label>
       <label>만날 지점<input id="meeting" type="text" maxlength="60" placeholder="예: 합정역 근처"></label>
@@ -181,8 +181,14 @@
     event.currentTarget.setAttribute('aria-pressed', String(paused));
     event.currentTarget.textContent = paused ? '움직임 다시 재생' : '움직임 일시정지';
   });
+  for(const el of document.querySelectorAll('#prepare input,#prepare select'))el.addEventListener('input',()=>document.getElementById('summary').textContent='조건이 바뀌었습니다. 한 장으로 정리하기를 다시 눌러 주세요.');
   document.getElementById('make-summary').addEventListener('click', () => {
-    const count = value => Math.min(100, Math.max(0, Number.parseInt(value, 10) || 0));
+    const summary = document.getElementById('summary');
+    const fields = ['people','waiting','budget','joinAt','leaveAt'].map(id=>document.getElementById(id));
+    for (const f of fields) if(!f.reportValidity()){summary.textContent='표시된 입력값을 확인해 주세요.';return}
+    const count = value => Number(value);
+    const join = fields[3].value, leave = fields[4].value;
+    const notice = join && leave && leave <= join ? ' · 다음 날 출발인지 시간이 겹치지 않는지 확인' : '';
     const people = count(document.getElementById('people').value);
     const waiting = count(document.getElementById('waiting').value);
     const budget = Math.min(1000000000, Math.max(0, Number.parseInt(document.getElementById('budget').value, 10) || 0));
@@ -192,6 +198,7 @@
     const meeting = document.getElementById('meeting').value.trim();
     const perPerson = n => n > 0 && budget > 0 ? `${Math.floor(budget / n).toLocaleString('ko-KR')}원` : '미정';
     const lines = [
+      '마지막 합류: '+(join || '미정')+' · 첫 출발: '+(leave || '미정')+notice,
       `인원: 확정 ${people ? `${people}명` : '미정'} · 답 대기 ${waiting}명 · 최대 ${people ? `${people + waiting}명` : '미정'}`,
       `총예산 상한: ${budget ? `${budget.toLocaleString('ko-KR')}원` : '미정'}`,
       `1인 예산 배분: 확정 인원 기준 ${perPerson(people)} · 전원 참여 기준 ${perPerson(people + waiting)}`,
