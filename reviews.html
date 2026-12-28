@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="010-6279-0862 합정, 공덕, 망원동 인근에 위치하며, 마포 홍대 셔츠룸 실제 이용자 후기. 가감 없는 리얼 리뷰와 단체 부킹 성공 케이스. 010-6279-0862 즉시 연결. 말로만 프리미엄이 아닙니다.">
-<meta name="keywords" content="마포 셔츠룸, 화곡 셔츠룸, 강남 셔츠룸, 신촌 셔츠룸, 홍대 셔츠룸, 마포 홍대 셔츠룸, 실시간 단체 부킹, shirtsroom, 셔츠룸, 후기, 리뷰, 이용후기">
+<meta name="description" content="회식 담당자가 이용 후기에서 입실 지연과 시간 연장을 구분하고, 모임 전에 연락 창구와 정산 방식을 정하는 방법입니다.">
 <link rel="canonical" href="https://maphoshirts.xyz/reviews.html">
-<title>기업 자리 준비 시 참고 자료 다루는 방법</title>
+<title>마포 셔츠룸 회식 준비 | 후기에서 시간과 정산 조건 확인하기</title>
 <!-- Open Graph -->
-<meta property="og:title" content="기업 자리 준비 시 참고 자료 다루는 방법">
-<meta property="og:description" content="010-6279-0862 합정, 공덕, 망원동 인근에 위치하며, 마포 홍대 셔츠룸 실제 이용자 후기. 가감 없는 리얼 리뷰와 단체 부킹 성공 케이스. 010-6279-0862 즉시 연결. 말로만 프리미엄이 아닙니다.">
+<meta property="og:title" content="마포 셔츠룸 회식 준비 | 후기에서 시간과 정산 조건 확인하기">
+<meta property="og:description" content="회식 담당자가 이용 후기에서 입실 지연과 시간 연장을 구분하고, 모임 전에 연락 창구와 정산 방식을 정하는 방법입니다.">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --bg: #fafaf8; --surface: #ffffff; --text-primary: #1c1c1e; --text-secondary: #636366; --accent: #c84b31; --accent-glow: #e07a5f; --border: #e5e5e2; --radius: 1.25rem; --radius-sm: 0.75rem; --shadow-sm: 0 4px 12px rgba(0,0,0,0.03); --shadow-md: 0 12px 32px rgba(0,0,0,0.06); --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
@@ -27,11 +26,11 @@ nav { display: flex; align-items: center; justify-content: space-between; height
 .nav-links a:hover::after, .nav-links a:focus::after { width: 100%; }
 .btn-tel { background: var(--accent); color: #fff !important; padding: 0.55rem 1.25rem; border-radius: 2rem; font-weight: 600; font-size: 0.9rem; letter-spacing: -0.2px; transition: var(--transition); box-shadow: 0 6px 18px rgba(200,75,49,0.25); }
 .btn-tel:hover { background: var(--accent-glow); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(200,75,49,0.35); }
-.hamburger-menu { display: none; }
+.hamburger-menu { display: none; border: 0; color: inherit; background: transparent; font: inherit; padding: .5em; }
 @media (max-width: 768px) {
  .nav-links { display: none; }
  .hamburger-menu { display: block; cursor: pointer; }
- .responsive-768 .nav-links { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--surface); padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+ .nav-links.responsive-768 { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
 }
 .tel-link { color: var(--accent); text-decoration: underline; font-weight: 600; }
 main { padding: 3rem 0 4rem; }
@@ -69,23 +68,23 @@ footer { border-top: 1px solid var(--border); padding: 1.5rem 0; text-align: cen
 <header>
  <div class="container">
  <nav>
- <a href="/" class="logo">셔츠<span>룸</span>.website</a>
+ <a href="/" class="logo">마포<span>셔츠룸</span></a>
  <div class="nav-links" id="navLinks">
  <a href="/">홈</a>
- <a href="/index.html">마포</a>
- <a href="/reviews" style="color: var(--accent); font-weight: 700;">후기</a>
+ <a href="/booking.html">예약</a>
+ <a href="/reviews.html" aria-current="page" style="color: var(--accent); font-weight: 700;">후기 읽기</a>
  <a href="/contact.html">문의</a>
  <a href="tel:01062790862" class="btn-tel">010-6279-0862</a>
  </div>
- <div class="hamburger-menu" onclick="document.getElementById('navLinks').classList.toggle('responsive-768')">☰</div>
+ <button type="button" class="hamburger-menu" aria-label="메뉴" aria-controls="navLinks" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('navLinks').classList.toggle('responsive-768'))">☰</button>
  </nav>
  </div>
 </header>
 
 <main>
  <section class="container">
- <h2 class="section-title">기업 자리를 준비할 때 참고 자료를 다루는 법</h2>
- <p class="section-subtitle">담당자는 자기 취향이 아니라 참석자 전체를 기준으로 판단해야 합니다. 개인 방문 기준으로 쓰인 글을 그대로 적용하면 어긋나는 지점이 생깁니다.</p>
+ <h1 class="section-title">회식 담당자는 후기에서 무엇부터 확인할까요?</h1>
+ <p class="section-subtitle">예약을 맡았던 사람이 쓴 글에서 실제 퇴실 시각과 정산 방식을 먼저 찾으세요. “예정보다 늦게 끝났다”면 입장이 늦어진 건지, 일행이 시간을 연장한 건지에 따라 예약할 때 물어볼 내용이 달라집니다.</p>
 
  <div class="review-grid">
  <article class="review-card">
@@ -143,7 +142,7 @@ footer { border-top: 1px solid var(--border); padding: 1.5rem 0; text-align: cen
  </div>
 </footer>
 
-<div id="마포 셔츠룸/부킹 안내-floating-phone" style="position:fixed; bottom:0; left:0; width:100%; z-index:9999; background:#ef4444; color:#ffffff; text-align:center; padding:12px; font-weight:bold; font-size:16px; box-shadow:0 -2px 10px rgba(0,0,0,0.2);">
+<div id="마포 셔츠룸/부킹 안내-floating-phone" style="position:sticky; bottom:0; left:0; width:100%; z-index:9999; background:#ef4444; color:#ffffff; text-align:center; padding:12px; font-weight:bold; font-size:16px; box-shadow:0 -2px 10px rgba(0,0,0,0.2);">
  <a href="tel:01062790862" style="color:#ffffff; text-decoration:none; display:block; width:100%; height:100%;">
  📞 010-6279-0862 전화연결하기
  </a>
